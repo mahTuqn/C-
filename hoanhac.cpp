@@ -1,0 +1,23 @@
+#include<bits/stdc++.h>
+using namespace std;
+int main() {
+	int n,m;cin>>n>>m;
+	int a[n],b[m];
+	multiset<int>ms;
+	for(int&x:a) {
+		cin>>x;
+		ms.insert(x);
+	}	
+	for(int&x:b) {
+		cin>>x;
+		auto it=ms.upper_bound(x);
+		if(it!=ms.begin()) {
+			it--;
+			cout<<*it<<endl;
+			ms.erase(it);
+		}
+		else {
+			cout<<"-1"<<endl;
+		}
+	}
+}
